@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Millions of Opportunities • Ecotourism Field Survey</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --accent-bg: #dcfce7;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --info-text: #1e40af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 720px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      padding: 28px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .brand-tag:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .record-counter {
+      background: var(--accent-bg);
+      color: var(--primary-hover);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .month-badge {
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Student Collector Banner */
+    .collector-box {
+      background: var(--info-bg);
+      border: 1.5px solid var(--info-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .collector-box h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--info-text);
+      margin-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 580px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .prompt-hint {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Progress & Questions */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .question-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--bg);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Results Screen */
+    .score-card {
+      background: var(--accent-bg);
+      color: var(--primary-hover);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .score-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .score-number {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+
+    .sync-status {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sync-loading {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .sync-success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .sync-error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .data-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="brand-tag">
+        Millions of Opportunities &nearr;
+      </a>
+      <h1>Ecotourism Field Data Collection</h1>
+      <p>Student Interviewer Questionnaire — Ask the visitor & record their responses</p>
+      <div class="badge-row">
+        <div class="month-badge" id="month-badge">Survey Month: Loading...</div>
+        <div class="record-counter" id="record-counter">Interviews Recorded on Device: 0</div>
+      </div>
+    </header>
+
+    <!-- STEP 1: Student Info + Visitor Demographics -->
+    <div id="demo-section">
+      <div class="collector-box">
+        <h4>Student Interviewer Details (Saved for all interviews today)</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="student-name">Student Name & Roll No. *</label>
+            <input type="text" id="student-name" placeholder="e.g., Aman Sharma (Roll 24)" />
+          </div>
+          <div class="form-group">
+            <label for="survey-location">Site / Location Name *</label>
+            <input type="text" id="survey-location" placeholder="e.g., Wildlife Sanctuary / Park Gate" />
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 12px; font-size: 1.02rem;">Visitor Details (Ask the Respondent)</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="resp-id">Visitor Code (Auto-generated)</label>
+          <input type="text" id="resp-id" />
+        </div>
+
+        <div class="form-group">
+          <label for="visitor-type">Visitor Category *</label>
+          <select id="visitor-type" required>
+            <option value="">-- Select Visitor Type --</option>
+            <option value="Domestic Visitor">Domestic Visitor</option>
+            <option value="International Visitor">International Visitor</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="age-group">Age Group *</label>
+          <select id="age-group" required>
+            <option value="">-- Select Age Group --</option>
+            <option value="18-24">18 – 24</option>
+            <option value="25-34">25 – 34</option>
+            <option value="35-44">35 – 44</option>
+            <option value="45-54">45 – 54</option>
+            <option value="55+">55 and above</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender *</label>
+          <select id="gender" required>
+            <option value="">-- Select Gender --</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Non-binary / Other">Non-binary / Other</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="education">Education Qualification *</label>
+          <select id="education" required>
+            <option value="">-- Select Qualification --</option>
+            <option value="High School / Higher Secondary">High School / Higher Secondary</option>
+            <option value="Diploma / Vocational">Diploma / Vocational</option>
+            <option value="Undergraduate (Bachelor's)">Undergraduate (Bachelor's)</option>
+            <option value="Postgraduate (Master's)">Postgraduate (Master's)</option>
+            <option value="Doctorate (PhD) / Professional">Doctorate (PhD) / Professional</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="occupation">Occupation *</label>
+          <select id="occupation" required>
+            <option value="">-- Select Occupation --</option>
+            <option value="Student">Student</option>
+            <option value="Academic / Researcher / Educator">Academic / Researcher / Educator</option>
+            <option value="Private Sector Employee">Private Sector Employee</option>
+            <option value="Government / Public Sector Employee">Government / Public Sector Employee</option>
+            <option value="Self-Employed / Business Owner">Self-Employed / Business Owner</option>
+            <option value="Tourism / Hospitality / Conservation Professional">Tourism / Hospitality / Conservation Professional</option>
+            <option value="Retired / Homemaker / Other">Retired / Homemaker / Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="travel-freq">Annual Leisure Trips *</label>
+          <select id="travel-freq" required>
+            <option value="">-- Select Frequency --</option>
+            <option value="1 trip/year">1 trip per year</option>
+            <option value="2-3 trips/year">2 – 3 trips per year</option>
+            <option value="4+ trips/year">4 or more trips per year</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="destination-type">Preferred Ecotourism Setting *</label>
+          <select id="destination-type" required>
+            <option value="">-- Select Setting --</option>
+            <option value="National Parks & Wildlife Sanctuaries">National Parks & Wildlife Sanctuaries</option>
+            <option value="Mountains, Forests & Trekking Trails">Mountains, Forests & Trekking Trails</option>
+            <option value="Rural & Agro-Tourism Villages">Rural & Agro-Tourism Villages</option>
+            <option value="Coastal & Marine Reserves">Coastal & Marine Reserves</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="eco-course">Any course/training done in Ecotourism or Biodiversity Conservation? *</label>
+          <select id="eco-course" required>
+            <option value="">-- Select Option --</option>
+            <option value="No">No</option>
+            <option value="Yes - Short Certificate / Workshop">Yes – Short Certificate / Workshop</option>
+            <option value="Yes - Academic Degree / Diploma Module">Yes – Academic Degree / Diploma Module</option>
+            <option value="Yes - Field Guide / Nature Training">Yes – Field Guide / Nature Training</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="society-member">Joined with any Environmental, Wildlife, or Ecotourism Association/Society? *</label>
+          <select id="society-member" onchange="toggleSocietyInput()" required>
+            <option value="">-- Select Option --</option>
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width hidden" id="society-name-group">
+          <label for="society-name">If Yes, Name of the Association / Society *</label>
+          <input type="text" id="society-name" placeholder="e.g., WWF, BNHS, Local Nature Club" />
+        </div>
+      </div>
+
+      <p class="error-msg" id="demo-error">Please fill in Student Details and all required (*) Visitor fields.</p>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="download-early-btn" onclick="exportAllCSV()">Download CSV Backup</button>
+        <button class="btn btn-primary" onclick="startSurvey()">Begin Questions &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Interview Questions -->
+    <div id="quiz-section" class="hidden">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="prompt-hint">
+        <strong>Interviewer Note:</strong> Read the question clearly to the visitor and select the closest matching option.
+      </div>
+
+      <div class="question-meta" id="question-meta">Question 1 of 10</div>
+      <div class="question-text" id="question-text">Loading...</div>
+      <div class="options" id="options-container"></div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Completion & Next Interview -->
+    <div id="results-section" class="hidden">
+      <div class="score-card">
+        <h2 id="eco-tier">Interview Recorded</h2>
+        <div class="score-number" id="eco-score">0 / 40</div>
+        <p id="eco-desc"></p>
+      </div>
+
+      <div id="sync-status" class="sync-status sync-loading">Submitting interview to Google Sheets...</div>
+
+      <div class="data-actions">
+        <button class="btn btn-primary" onclick="newRespondent()">+ Start Next Visitor Interview</button>
+        <button class="btn btn-secondary" onclick="exportAllCSV()">Download Device CSV Backup</button>
+        <button class="btn btn-danger" onclick="clearStoredData()">Clear Device Backup</button>
+      </div>
+    </div>
+
+    <footer>
+      Initiative by <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Millions of Opportunities</a> • Ecotourism Research Survey
+    </footer>
+  </div>
+
+  <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+    const GOOGLE_SCRIPT_URL = "YOUR_WEB_APP_URL_HERE";
+
+    const questions = [
+      {
+        code: "Q1_Motivation",
+        category: "Ecotourism Motivation",
+        question: "Ask Visitor: What is your main reason for visiting natural or protected areas?",
+        options: [
+          { text: "To learn about biodiversity, conservation, and local ecosystems", score: 4 },
+          { text: "To experience peaceful nature away from crowded cities", score: 3 },
+          { text: "For adventure activities (trekking, camping, rafting)", score: 2 },
+          { text: "For photography and social media sightseeing", score: 1 }
+        ]
+      },
+      {
+        code: "Q2_Accommodation",
+        category: "Green Accommodation",
+        question: "Ask Visitor: How do you usually select accommodation when visiting an eco-destination?",
+        options: [
+          { text: "Specifically look for certified eco-lodges using renewable energy and waste recycling", score: 4 },
+          { text: "Prefer locally owned homestays that benefit community residents", score: 3 },
+          { text: "Choose standard hotels based on price and comfort, regardless of eco-policies", score: 2 },
+          { text: "Prefer luxury resorts with full modern amenities", score: 1 }
+        ]
+      },
+      {
+        code: "Q3_WTP",
+        category: "Willingness to Pay (WTP)",
+        question: "Ask Visitor: How much extra are you willing to pay for verified eco-friendly tours or stays?",
+        options: [
+          { text: "More than 15% extra if funds directly support conservation", score: 4 },
+          { text: "6% to 15% extra for certified sustainable services", score: 3 },
+          { text: "Up to 5% extra", score: 2 },
+          { text: "0% — Not willing to pay extra for eco-certification", score: 1 }
+        ]
+      },
+      {
+        code: "Q4_Waste",
+        category: "Waste & Plastic Behaviour",
+        question: "Ask Visitor: How do you manage waste and single-use plastics during nature trips?",
+        options: [
+          { text: "Carry a reusable bottle/bag and bring all non-biodegradable waste back out", score: 4 },
+          { text: "Avoid single-use plastic whenever alternatives are available", score: 3 },
+          { text: "Dispose of trash in bins at the site, even if overflowed", score: 2 },
+          { text: "Do not pay special attention to packaging waste while on vacation", score: 1 }
+        ]
+      },
+      {
+        code: "Q5_Wildlife",
+        category: "Wildlife & Habitat Ethics",
+        question: "Ask Visitor: What is your approach toward wildlife viewing and trail rules?",
+        options: [
+          { text: "Strictly stay on marked trails, maintain silence, and never feed or touch wildlife", score: 4 },
+          { text: "Follow guide instructions and keep a safe distance", score: 3 },
+          { text: "Step off the trail briefly if needed for a better photo", score: 2 },
+          { text: "Prefer close-up animal encounters or feeding experiences", score: 1 }
+        ]
+      },
+      {
+        code: "Q6_LocalEconomy",
+        category: "Local Economic Support",
+        question: "Ask Visitor: How do you spend money on food, guides, and souvenirs at ecotourism sites?",
+        options: [
+          { text: "Exclusively hire local guides, eat local cuisine, and buy handmade crafts", score: 4 },
+          { text: "Mostly buy local products while mixing with familiar brands", score: 3 },
+          { text: "Spend mostly at large commercial outlets or hotel restaurants", score: 2 },
+          { text: "Bring most supplies from home and spend minimally on-site", score: 1 }
+        ]
+      },
+      {
+        code: "Q7_Transport",
+        category: "Low-Carbon Mobility",
+        question: "Ask Visitor: Which transport option do you prioritize when traveling to and inside eco-zones?",
+        options: [
+          { text: "Public transit, shared shuttles, cycling, or walking", score: 4 },
+          { text: "Electric/hybrid vehicles or carpooling", score: 3 },
+          { text: "Private rental car or taxi", score: 2 },
+          { text: "Short-haul flights and private SUVs for maximum convenience", score: 1 }
+        ]
+      },
+      {
+        code: "Q8_ResourceUse",
+        category: "Resource Conservation",
+        question: "Ask Visitor: How mindful are you of water and electricity usage at nature accommodations?",
+        options: [
+          { text: "Very mindful — take short showers, reuse towels, and turn off all power when leaving", score: 4 },
+          { text: "Moderately mindful — turn off lights and AC when leaving the room", score: 3 },
+          { text: "Slightly mindful — conserve only if the hotel displays reminder signs", score: 2 },
+          { text: "Not mindful — use resources freely since the room is paid for", score: 1 }
+        ]
+      },
+      {
+        code: "Q9_CulturalRespect",
+        category: "Socio-Cultural Respect",
+        question: "Ask Visitor: How do you interact with indigenous or rural host communities?",
+        options: [
+          { text: "Research local customs beforehand and ask permission before photographing people", score: 4 },
+          { text: "Dress modestly and behave politely according to visible norms", score: 3 },
+          { text: "Observe from a distance without much interaction", score: 2 },
+          { text: "Treat local villages primarily as scenic backdrops for sightseeing", score: 1 }
+        ]
+      },
+      {
+        code: "Q10_Advocacy",
+        category: "Environmental Advocacy",
+        question: "Ask Visitor: After visiting a fragile ecosystem, what action are you most likely to take?",
+        options: [
+          { text: "Donate to conservation projects or actively promote responsible travel rules online", score: 4 },
+          { text: "Recommend eco-friendly operators to friends and family", score: 3 },
+          { text: "Share scenic photos without mentioning conservation", score: 2 },
+          { text: "No follow-up action once the trip ends", score: 1 }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "ecotourism_student_interviews_v2";
+    const STUDENT_PREF_KEY = "ecotourism_student_info_v1";
+
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let currentDemographics = {};
+
+    const demoSection = document.getElementById("demo-section");
+    const quizSection = document.getElementById("quiz-section");
+    const resultsSection = document.getElementById("results-section");
+    const recordCounter = document.getElementById("record-counter");
+
+    function getCurrentMonthYear() {
+      return new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    }
+
+    function initPage() {
+      document.getElementById("month-badge").textContent = `Survey Month: ${getCurrentMonthYear()}`;
+
+      const savedStudent = JSON.parse(localStorage.getItem(STUDENT_PREF_KEY) || "{}");
+      if (savedStudent.name) document.getElementById("student-name").value = savedStudent.name;
+      if (savedStudent.location) document.getElementById("survey-location").value = savedStudent.location;
+
+      updateCounter();
+      setNextVisitorId();
+    }
+
+    function setNextVisitorId() {
+      const count = getSavedDataset().length + 1;
+      document.getElementById("resp-id").value = `V-${String(count).padStart(3, "0")}`;
+    }
+
+    function toggleSocietyInput() {
+      const val = document.getElementById("society-member").value;
+      const nameGroup = document.getElementById("society-name-group");
+      if (val === "Yes") {
+        nameGroup.classList.remove("hidden");
+      } else {
+        nameGroup.classList.add("hidden");
+        document.getElementById("society-name").value = "";
+      }
+    }
+
+    function getSavedDataset() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function updateCounter() {
+      const data = getSavedDataset();
+      recordCounter.textContent = `Interviews Recorded on Device: ${data.length}`;
+      document.getElementById("download-early-btn").disabled = data.length === 0;
+    }
+
+    function startSurvey() {
+      const studentName = document.getElementById("student-name").value.trim();
+      const surveyLocation = document.getElementById("survey-location").value.trim();
+      const visitorType = document.getElementById("visitor-type").value;
+      const age = document.getElementById("age-group").value;
+      const gender = document.getElementById("gender").value;
+      const education = document.getElementById("education").value;
+      const occupation = document.getElementById("occupation").value;
+      const freq = document.getElementById("travel-freq").value;
+      const dest = document.getElementById("destination-type").value;
+      const ecoCourse = document.getElementById("eco-course").value;
+      const societyMember = document.getElementById("society-member").value;
+      const societyName = document.getElementById("society-name").value.trim();
+      const respId = document.getElementById("resp-id").value.trim() || `V-${Date.now().toString().slice(-4)}`;
+
+      const isSocietyMissing = societyMember === "Yes" && !societyName;
+
+      if (!studentName || !surveyLocation || !visitorType || !age || !gender || !education || !occupation || !freq || !dest || !ecoCourse || !societyMember || isSocietyMissing) {
+        document.getElementById("demo-error").style.display = "block";
+        return;
+      }
+
+      localStorage.setItem(STUDENT_PREF_KEY, JSON.stringify({
+        name: studentName,
+        location: surveyLocation
+      }));
+
+      document.getElementById("demo-error").style.display = "none";
+      const now = new Date();
+      currentDemographics = {
+        studentCollector: studentName,
+        surveyLocation: surveyLocation,
+        collectionMonth: getCurrentMonthYear(),
+        respondentId: respId,
+        timestamp: now.toISOString(),
+        visitorType: visitorType,
+        ageGroup: age,
+        gender: gender,
+        education: education,
+        occupation: occupation,
+        travelFrequency: freq,
+        preferredSetting: dest,
+        ecoCourseDone: ecoCourse,
+        societyMember: societyMember,
+        societyName: societyMember === "Yes" ? societyName : "N/A"
+      };
+
+      demoSection.classList.add("hidden");
+      quizSection.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const current = questions[currentIndex];
+      document.getElementById("question-meta").textContent =
+        `Question ${currentIndex + 1} of ${questions.length} • ${current.category}`;
+      document.getElementById("question-text").textContent = current.question;
+
+      const progressPercent = (currentIndex / questions.length) * 100;
+      document.getElementById("progress-fill").style.width = `${progressPercent}%`;
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      current.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+        if (userAnswers[currentIndex] === idx) {
+          btn.classList.add("selected");
+        }
+        btn.onclick = () => {
+          userAnswers[currentIndex] = idx;
+          renderQuestion();
+        };
+        optionsContainer.appendChild(btn);
+      });
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.disabled = userAnswers[currentIndex] === null;
+      nextBtn.textContent = currentIndex === questions.length - 1 ? "Save Interview" : "Next";
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      } else {
+        quizSection.classList.add("hidden");
+        demoSection.classList.remove("hidden");
+      }
+    }
+
+    function nextQuestion() {
+      if (userAnswers[currentIndex] === null) return;
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        completeAndSave();
+      }
+    }
+
+    async function completeAndSave() {
+      document.getElementById("progress-fill").style.width = "100%";
+      quizSection.classList.add("hidden");
+      resultsSection.classList.remove("hidden");
+
+      let totalScore = 0;
+      const responsesObj = {};
+
+      questions.forEach((q, idx) => {
+        const chosen = q.options[userAnswers[idx]];
+        totalScore += chosen.score;
+        responsesObj[q.code + "_Text"] = chosen.text;
+        responsesObj[q.code + "_Score"] = chosen.score;
+      });
+
+      let tier = "";
+      let desc = "";
+      if (totalScore >= 33) {
+        tier = "Deep Eco-Tourist (High Sustainability)";
+        desc = "Visitor shows strong commitment to conservation, local community welfare, and low-impact travel.";
+      } else if (totalScore >= 23) {
+        tier = "Moderate / Transitional Eco-Tourist";
+        desc = "Visitor balances environmental awareness with practical convenience and comfort.";
+      } else {
+        tier = "Conventional Mass Tourist (Low Eco-Alignment)";
+        desc = "Visitor prioritizes convenience, amenities, and sightseeing over ecological impact.";
+      }
+
+      document.getElementById("eco-tier").textContent = `${currentDemographics.respondentId}: ${tier}`;
+      document.getElementById("eco-score").textContent = `${totalScore} / 40`;
+      document.getElementById("eco-desc").textContent = desc;
+
+      const record = {
+        ...currentDemographics,
+        totalEcoScore: totalScore,
+        ecoSegment: tier,
+        ...responsesObj
+      };
+
+      const dataset = getSavedDataset();
+      dataset.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dataset));
+      updateCounter();
+
+      const syncBox = document.getElementById("sync-status");
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "YOUR_WEB_APP_URL_HERE") {
+        syncBox.className = "sync-status sync-error";
+        syncBox.textContent = "Google Sheet URL not set. Saved locally on device.";
+        return;
+      }
+
+      syncBox.className = "sync-status sync-loading";
+      syncBox.textContent = "Uploading interview to Google Sheets...";
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(record)
+        });
+
+        syncBox.className = "sync-status sync-success";
+        syncBox.textContent = `✓ Interview saved to Google Sheets (${record.collectionMonth})!`;
+      } catch (error) {
+        syncBox.className = "sync-status sync-error";
+        syncBox.textContent = "Offline / Weak signal: Saved safely on device. Export CSV backup later if needed.";
+      }
+    }
+
+    function exportAllCSV() {
+      const dataset = getSavedDataset();
+      if (dataset.length === 0) {
+        alert("No saved interviews to export yet.");
+        return;
+      }
+
+      const baseHeaders = [
+        "Student_Collector", "Survey_Location", "Collection_Month", "Respondent_ID", "Timestamp",
+        "Visitor_Type", "Age_Group", "Gender", "Education_Qualification",
+        "Occupation", "Annual_Trips", "Preferred_Setting",
+        "Ecotourism_Biodiversity_Course", "Society_Association_Member", "Society_Association_Name",
+        "Total_Eco_Score", "Eco_Segment"
+      ];
+
+      const questionHeaders = [];
+      questions.forEach(q => {
+        questionHeaders.push(`${q.code}_Answer`);
+        questionHeaders.push(`${q.code}_Score`);
+      });
+
+      const allHeaders = [...baseHeaders, ...questionHeaders];
+      let csvContent = allHeaders.join(",") + "\n";
+
+      dataset.forEach(row => {
+        const values = [
+          row.studentCollector, row.surveyLocation, row.collectionMonth, row.respondentId, row.timestamp,
+          row.visitorType, row.ageGroup, row.gender, row.education,
+          row.occupation, row.travelFrequency, row.preferredSetting,
+          row.ecoCourseDone, row.societyMember, row.societyName,
+          row.totalEcoScore, row.ecoSegment
+        ];
+
+        questions.forEach(q => {
+          values.push(row[q.code + "_Text"]);
+          values.push(row[q.code + "_Score"]);
+        });
+
+        const escapedRow = values.map(val => `"${String(val).replace(/"/g, '""')}"`).join(",");
+        csvContent += escapedRow + "\n";
+      });
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const studentSlug = (dataset[0].studentCollector || "student").replace(/[^a-z0-9]/gi, "_");
+      a.download = `ecotourism_interviews_${studentSlug}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function newRespondent() {
+      currentIndex = 0;
+      userAnswers = new Array(questions.length).fill(null);
+
+      setNextVisitorId();
+      document.getElementById("visitor-type").value = "";
+      document.getElementById("age-group").value = "";
+      document.getElementById("gender").value = "";
+      document.getElementById("education").value = "";
+      document.getElementById("occupation").value = "";
+      document.getElementById("travel-freq").value = "";
+      document.getElementById("destination-type").value = "";
+      document.getElementById("eco-course").value = "";
+      document.getElementById("society-member").value = "";
+      document.getElementById("society-name").value = "";
+      document.getElementById("society-name-group").classList.add("hidden");
+
+      resultsSection.classList.add("hidden");
+      demoSection.classList.remove("hidden");
+    }
+
+    function clearStoredData() {
+      if (confirm("Delete local backup interviews from this phone? (Data already synced to Google Sheets will remain safe.)")) {
+        localStorage.removeItem(STORAGE_KEY);
+        updateCounter();
+        setNextVisitorId();
+      }
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
