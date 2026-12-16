@@ -895,7 +895,7 @@
       updateCounter();
 
       const syncBox = document.getElementById("sync-status");
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "YOUR_WEB_APP_URL_HERE") {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "https://script.google.com/macros/s/AKfycbxZdarX6w9zI1UWwRWZ_6GbLRl8leNRNACX2h-2jOZLmJoTErFAf0ELYHEsgDlbxVYQlw/exec") {
         syncBox.className = "sync-status sync-error";
         syncBox.textContent = "Google Sheet URL not set. Saved locally on device.";
         return;
